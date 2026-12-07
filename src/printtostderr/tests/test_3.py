@@ -9,7 +9,6 @@ from printtostderr.core import run
 
 
 class TestRun(unittest.TestCase):
-
     def test_default_output(self: Self, /) -> None:
         "This test tests the default output of run."
         stderr: io.StringIO
