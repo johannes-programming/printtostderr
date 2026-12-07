@@ -10,7 +10,6 @@ from printtostderr.core import main
 
 
 class TestMain(unittest.TestCase):
-
     def test_success_exit_code(self: Self, /) -> None:
         "This test tests the successful exit code."
         status: int
