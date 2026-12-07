@@ -1,19 +1,20 @@
 __all__: list[str] = ["TestParseArgs"]
 
-import argparse
 import io
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import Any, Self
+from typing import TYPE_CHECKING, Any, Self
 from unittest.mock import patch
 
 from printtostderr.core import parse_args
 
+if TYPE_CHECKING:
+    import argparse
+
 
 class TestParseArgs(unittest.TestCase):
-
     def test_defaults(self: Self, /) -> None:
         "This test tests the default argument values."
         space: argparse.Namespace
@@ -72,11 +73,14 @@ class TestParseArgs(unittest.TestCase):
         stdout: io.StringIO
         stdout = io.StringIO()
         with patch(
-            "printtostderr.core.metadata.version", return_value="1.2.0+local"
+            "printtostderr.core.metadata.version",
+            return_value="1.2.0+local",
         ):
-            with redirect_stdout(stdout):
-                with self.assertRaises(SystemExit) as caught:
-                    parse_args(["--version"])
+            with (
+                redirect_stdout(stdout),
+                self.assertRaises(SystemExit) as caught,
+            ):
+                parse_args(["--version"])
         self.assertEqual(caught.exception.code, 0)
         self.assertEqual(
             stdout.getvalue(), "printtostderr, version 1.2.0+local\n"

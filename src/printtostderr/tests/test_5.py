@@ -9,7 +9,6 @@ from printtostderr.tests import test
 
 
 class TestPublicImports(unittest.TestCase):
-
     def test_main(self: Self, /) -> None:
         "This test tests importing main from the package."
         self.assertIs(printtostderr.main, core.main)

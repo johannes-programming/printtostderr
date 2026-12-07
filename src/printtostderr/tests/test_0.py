@@ -9,7 +9,6 @@ from printtostderr.core import main, printtostderr
 
 
 class TestMainAndPrintToStderr(unittest.TestCase):
-
     def test_printtostderr(self: Self, /) -> None:
         "This test tests if printtostderr prints correctly to sys.stderr."
         original_stderr: Any
