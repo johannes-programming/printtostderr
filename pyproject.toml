@@ -6,7 +6,7 @@ requires = [
 
 [project]
 name = "printtostderr"
-version = "1.2.1.post0"
+version = "1.2.2"
 description = "This project provides a function that prints to sys.stderr."
 readme.content-type = "text/x-rst"
 readme.file = "README.rst"

@@ -1,3 +1,5 @@
+"""Test the command-line entry point."""
+
 __all__: list[str] = ["TestMain"]
 
 import io
@@ -10,8 +12,10 @@ from printtostderr.core import main
 
 
 class TestMain(unittest.TestCase):
+    """Check the output, exit codes and error handling of main."""
+
     def test_success_exit_code(self: Self, /) -> None:
-        "This test tests the successful exit code."
+        """This test tests the successful exit code."""
         status: int
         stderr: io.StringIO
         stderr = io.StringIO()
@@ -21,7 +25,7 @@ class TestMain(unittest.TestCase):
         self.assertEqual(stderr.getvalue(), "first second\n")
 
     def test_object_args(self: Self, /) -> None:
-        "This test tests main with non-string arguments."
+        """This test tests main with non-string arguments."""
         status: int
         stderr: io.StringIO
         stderr = io.StringIO()
@@ -31,7 +35,7 @@ class TestMain(unittest.TestCase):
         self.assertEqual(stderr.getvalue(), "value 123\n")
 
     def test_help_exit_code(self: Self, /) -> None:
-        "This test tests the help exit code."
+        """This test tests the help exit code."""
         status: int
         stdout: io.StringIO
         stdout = io.StringIO()
@@ -41,7 +45,7 @@ class TestMain(unittest.TestCase):
         self.assertIn("usage: printtostderr", stdout.getvalue())
 
     def test_version_exit_code(self: Self, /) -> None:
-        "This test tests the version exit code."
+        """This test tests the version exit code."""
         status: int
         stdout: io.StringIO
         stdout = io.StringIO()
@@ -56,7 +60,7 @@ class TestMain(unittest.TestCase):
         )
 
     def test_invalid_option_exit_code(self: Self, /) -> None:
-        "This test tests the argument error exit code."
+        """This test tests the argument error exit code."""
         status: int
         stderr: io.StringIO
         stderr = io.StringIO()
@@ -66,7 +70,7 @@ class TestMain(unittest.TestCase):
         self.assertIn("unrecognized arguments", stderr.getvalue())
 
     def test_unexpected_error_exit_code(self: Self, /) -> None:
-        "This test tests the exit code for an unexpected error."
+        """This test tests the exit code for an unexpected error."""
         log_exception: MagicMock
         status: int
         with patch(
@@ -80,21 +84,21 @@ class TestMain(unittest.TestCase):
         log_exception.assert_called_once()
 
     def test_system_exit_code(self: Self, /) -> None:
-        "This test tests preserving a SystemExit code."
+        """This test tests preserving a SystemExit code."""
         status: int
         with patch("printtostderr.core.run", side_effect=SystemExit(3)):
             status = main(["first"])
         self.assertEqual(status, 3)
 
     def test_system_exit_message(self: Self, /) -> None:
-        "This test tests converting a SystemExit message to an error code."
+        """This test tests converting a SystemExit message to an error code."""
         status: int
         with patch("printtostderr.core.run", side_effect=SystemExit("failed")):
             status = main(["first"])
         self.assertEqual(status, 1)
 
     def test_main_uses_run(self: Self, /) -> None:
-        "This test tests that main passes the arguments to run."
+        """This test tests that main passes the arguments to run."""
         mocked_run: MagicMock
         status: int
         with patch("printtostderr.core.run") as mocked_run:

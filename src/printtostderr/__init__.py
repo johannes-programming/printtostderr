@@ -1,3 +1,5 @@
+"""Expose the public printtostderr functions."""
+
 __all__: list[str] = ["main", "parse_args", "printtostderr", "run", "test"]
 
 import sys

@@ -1,3 +1,5 @@
+"""Run printtostderr as a module."""
+
 __all__: list[str] = []
 
 import sys

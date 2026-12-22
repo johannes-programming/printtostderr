@@ -1,3 +1,5 @@
+"""Test command-line argument parsing."""
+
 __all__: list[str] = ["TestParseArgs"]
 
 import io
@@ -15,8 +17,10 @@ if TYPE_CHECKING:
 
 
 class TestParseArgs(unittest.TestCase):
+    """Check how parse_args handles arguments and options."""
+
     def test_defaults(self: Self, /) -> None:
-        "This test tests the default argument values."
+        """This test tests the default argument values."""
         space: argparse.Namespace
         space = parse_args(())
         self.assertEqual(space.args, [])
@@ -24,19 +28,19 @@ class TestParseArgs(unittest.TestCase):
         self.assertEqual(space.sep, " ")
 
     def test_positional_args(self: Self, /) -> None:
-        "This test tests positional arguments."
+        """This test tests positional arguments."""
         space: argparse.Namespace
         space = parse_args(["first", "second"])
         self.assertEqual(space.args, ["first", "second"])
 
     def test_object_args(self: Self, /) -> None:
-        "This test tests converting objects to strings."
+        """This test tests converting objects to strings."""
         space: argparse.Namespace
         space = parse_args(["first", 123, None])
         self.assertEqual(space.args, ["first", "123", "None"])
 
     def test_end_and_sep(self: Self, /) -> None:
-        "This test tests the end and separator options."
+        """This test tests the end and separator options."""
         space: argparse.Namespace
         space = parse_args(["--end", "!", "--sep", ":", "first", "second"])
         self.assertEqual(space.args, ["first", "second"])
@@ -44,7 +48,7 @@ class TestParseArgs(unittest.TestCase):
         self.assertEqual(space.sep, ":")
 
     def test_args_from_file(self: Self, /) -> None:
-        "This test tests reading arguments from a file."
+        """This test tests reading arguments from a file."""
         directory: str
         path: Path
         space: argparse.Namespace
@@ -55,7 +59,7 @@ class TestParseArgs(unittest.TestCase):
         self.assertEqual(space.args, ["first", "second"])
 
     def test_help(self: Self, /) -> None:
-        "This test tests the help option."
+        """This test tests the help option."""
         caught: Any
         stdout: io.StringIO
         stdout = io.StringIO()
@@ -68,7 +72,7 @@ class TestParseArgs(unittest.TestCase):
         self.assertIn("--end", stdout.getvalue())
 
     def test_version(self: Self, /) -> None:
-        "This test tests the version option."
+        """This test tests the version option."""
         caught: Any
         stdout: io.StringIO
         stdout = io.StringIO()
@@ -87,7 +91,7 @@ class TestParseArgs(unittest.TestCase):
         )
 
     def test_invalid_option(self: Self, /) -> None:
-        "This test tests an invalid command-line option."
+        """This test tests an invalid command-line option."""
         caught: Any
         stderr: io.StringIO
         stderr = io.StringIO()
